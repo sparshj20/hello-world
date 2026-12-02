@@ -1,34 +1,51 @@
 import ExperienceItem from "@/components/ExperienceItem";
 
+const beliefs = [
+  {
+    belief: "Enthusiasm matters!",
+    reasons: ["It's much easier to work on things that are exciting to you"],
+  },
+  {
+    belief: "It's important to do things fast",
+    reasons: [
+      "You learn more per unit time because you make contact with reality more frequently",
+      "Going fast makes you focus on what's important; there's no time for bullshit",
+    ],
+  },
+  {
+    belief: "Smaller teams are better",
+    reasons: [
+      "Faster decisions, fewer meetings, more fun",
+      "No room for mediocre people",
+      "Great individuals should be fully empowered to exercise their judgment",
+    ],
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="max-w-2xl">
       <section className="mb-12">
-        <p className="leading-relaxed" style={{ color: "var(--color-muted)" }}>
-          Product Manager at{" "}
+        <p className="leading-relaxed">
+          Senior Product Manager at{" "}
           <a href="https://blinkit.com" target="_blank" rel="noopener noreferrer" className="text-link">
             Blinkit
           </a>
-          , working on supply chain — first mile, brand experience, and payments.
+          , working on supply chain: first mile, brand experience, and payments.
           With hands-on experience across quick-commerce and fintech, I thrive at the
-          intersection of strategy, people, and execution — bringing clarity to define
+          intersection of strategy, people, and execution, bringing clarity to define
           what to build and the grit to see it through.
         </p>
       </section>
 
       <section>
-        <h2
-          className="text-sm font-semibold uppercase tracking-wider mb-4"
-          style={{ color: "var(--color-muted)" }}
-        >
-          Experience
-        </h2>
+        <h2 className="text-lg font-semibold mb-2">Experience</h2>
         <div>
           <ExperienceItem
             years="2024 – now"
-            role="Product Manager"
+            role="Senior Product Manager"
             company="Blinkit"
-            description="Building supply chain products — first mile operations, brand experience, and merchant payments."
+            description="Building supply chain products: first mile operations, brand experience, and merchant payments."
           />
 
           <ExperienceItem
@@ -37,7 +54,7 @@ export default function HomePage() {
             company="PayU"
             description={
               <>
-                Growth and core payments — $2Bn GTV across affordability & EMI,
+                Growth and core payments: $2Bn GTV across affordability & EMI,
                 loyalty & offers, and frictionless card payments.
               </>
             }
@@ -47,7 +64,7 @@ export default function HomePage() {
             years="2020 – 2021"
             role="Associate Product Manager"
             company="Cashfree Payments"
-            description="Payments infrastructure — payouts at 99.5% success rate, India's first RBI-cohort cross-border MVP, and Banking as a Service launch."
+            description="Payments infrastructure: payouts at 99.5% success rate, India's first RBI-cohort cross-border MVP, and Banking as a Service launch."
           />
 
           <ExperienceItem
@@ -73,14 +90,29 @@ export default function HomePage() {
                   className="text-link"
                 >
                   Prof. Fernando Batista
-                </a>{" "}
-                — comparative analysis of Amazon and Flipkart on consumer engagement,
-                social media strategy, and business models.
+                </a>
+                , comparing Amazon and Flipkart on consumer engagement, social media
+                strategy, and business models.
               </>
             }
-            isLast
           />
         </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-lg font-semibold mb-2">Things I believe</h2>
+        <ul className="list-disc pl-5 space-y-3">
+          {beliefs.map(({ belief, reasons }) => (
+            <li key={belief}>
+              {belief}
+              <ul className="list-[circle] pl-5 mt-1 text-sm" style={{ color: "var(--color-muted)" }}>
+                {reasons.map((reason) => (
+                  <li key={reason}>{reason}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );
