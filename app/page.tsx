@@ -16,7 +16,6 @@ const beliefs = [
     belief: "Smaller teams are better",
     reasons: [
       "Faster decisions, fewer meetings, more fun",
-      "No room for mediocre people",
       "Great individuals should be fully empowered to exercise their judgment",
     ],
   },
