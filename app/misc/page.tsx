@@ -2,11 +2,10 @@ import Link from "next/link";
 import PhotoCard, { PhotoData } from "@/components/PhotoCard";
 
 // To add a photo: put the file in public/misc/photos/ and set src to "/misc/photos/<file name>".
+// To change what a tile shows, set position, e.g. "center top", "center bottom", "left center", "30% 60%".
 const photos: PhotoData[] = [
   { id: 1, src: "/misc/photos/pangong-lake.jpg", caption: "Pangong Lake", location: "Ladakh, India", date: "July 2026" },
-  { id: 2, src: "/misc/photos/shyok-valley-harvest.jpg", caption: "Shyok Valley Harvest", location: "Ladakh, India", date: "July 2026" },
-  { id: 3, src: "/misc/photos/shyok-footbridge.jpg", caption: "Shyok Valley Footbridge", location: "Ladakh, India", date: "July 2026" },
-  { id: 4, src: "/misc/photos/shyok-river.jpg", caption: "Shyok River Rapids", location: "Ladakh, India", date: "July 2026" },
+  { id: 2, src: "/misc/photos/shyok-valley-harvest.jpg", caption: "Shyok Valley Harvest", location: "Ladakh, India", date: "July 2026", position: "center bottom" },
   { id: 5, src: "/misc/photos/mysore-palace.jpg", caption: "Mysore Palace at Night", location: "Karnataka, India", date: "November 2026" },
   { id: 6, src: "/misc/photos/water-lily.jpg", caption: "Purple Water Lily", location: "Bangkok, Thailand", date: "October 2025" },
   { id: 7, src: "/misc/photos/taj-great-gate.jpg", caption: "Great Gate, Taj Mahal", location: "Uttar Pradesh, India", date: "September 2023" },
@@ -30,7 +29,7 @@ export default function MiscPage() {
 
       <section className="mt-12">
         <h2 className="text-lg font-semibold mb-4">Photography</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {photos.map((photo) => (
             <PhotoCard key={photo.id} photo={photo} />
           ))}
