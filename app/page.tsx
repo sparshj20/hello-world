@@ -8,15 +8,21 @@ const beliefs = [
   {
     belief: "It's important to do things fast",
     reasons: [
-      "You learn more per unit time because you make contact with reality more frequently",
-      "Going fast makes you focus on what's important; there's no time for bullshit",
+      "You learn more per unit time, because you meet real use cases and feedback sooner",
+      "Going fast makes you prioritise and focus on what really matters",
     ],
   },
   {
-    belief: "Smaller teams are better",
+    belief: "Lean teams are better",
     reasons: [
       "Faster decisions, fewer meetings, more fun",
-      "Great individuals should be fully empowered to exercise their judgment",
+      "A team of great individuals, empowered to make decisions and exercise their judgment, wins consistently",
+    ],
+  },
+  {
+    belief: "Successful people move on from setbacks fast",
+    reasons: [
+      "They know they have to move on one day anyway, so they focus on what's next right away",
     ],
   },
 ];
@@ -113,6 +119,7 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
     </div>
   );
 }
