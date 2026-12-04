@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useRef } from "react";
 
 export interface PhotoData {
   id: number;
@@ -9,132 +9,61 @@ export interface PhotoData {
   location: string;
   date: string;
   story?: string;
+  // Which part of the photo the square tile keeps, as CSS object-position (e.g. "center bottom", "30% 50%").
+  position?: string;
 }
 
+// Square tile; clicking opens the whole photo in a pop-over with its details.
 export default function PhotoCard({ photo }: { photo: PhotoData }) {
-  const [flipped, setFlipped] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  function clearHoverTimer() {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-  }
-
-  useEffect(() => clearHoverTimer, []);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const details = [photo.location, photo.date].filter(Boolean).join(" · ");
 
   return (
-    <div
-      style={{
-        perspective: "800px",
-        cursor: "pointer",
-        aspectRatio: "1",
-        borderRadius: "6px",
-      }}
-      onMouseEnter={() => {
-        timerRef.current = setTimeout(() => setFlipped(true), 800);
-      }}
-      onMouseLeave={() => {
-        clearHoverTimer();
-        setFlipped(false);
-      }}
-      onClick={() => {
-        clearHoverTimer();
-        setFlipped((f) => !f);
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`${photo.caption} — click to see details`}
-      onKeyDown={(e) => e.key === "Enter" && setFlipped((f) => !f)}
-    >
-      {/* Inner — rotates on flip */}
-      <div
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "100%",
-          transformStyle: "preserve-3d",
-          transition: "transform 0.5s ease",
-          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-        }}
+    <>
+      <button
+        type="button"
+        onClick={() => dialogRef.current?.showModal()}
+        aria-label={`${photo.caption}: view full photo`}
+        className="block w-full aspect-square overflow-hidden rounded-md cursor-zoom-in hover:opacity-90"
+        style={{ background: "var(--color-border)" }}
       >
-        {/* Front face */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backfaceVisibility: "hidden",
-            WebkitBackfaceVisibility: "hidden",
-            borderRadius: "6px",
-            overflow: "hidden",
-            background: "var(--color-border)",
-          }}
-        >
-          {photo.src ? (
-            <img
-              src={photo.src}
-              alt={photo.caption}
-              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-            />
-          ) : (
-            <div style={{ width: "100%", height: "100%", background: "var(--color-border)" }} />
-          )}
-        </div>
+        {photo.src && (
+          <img
+            src={photo.src}
+            alt={photo.caption}
+            loading="lazy"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: photo.position ?? "center" }}
+          />
+        )}
+      </button>
 
-        {/* Back face */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backfaceVisibility: "hidden",
-            WebkitBackfaceVisibility: "hidden",
-            transform: "rotateY(180deg)",
-            borderRadius: "6px",
-            overflow: "hidden",
-            background: "var(--color-ink)",
-            color: "var(--color-bg)",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "1rem",
-            gap: "0.25rem",
-          }}
-        >
-          <button
-            onClick={(e) => { e.stopPropagation(); setFlipped(false); }}
-            aria-label="Close"
-            style={{
-              position: "absolute",
-              top: "0.5rem",
-              right: "0.6rem",
-              background: "none",
-              border: "none",
-              color: "var(--color-bg)",
-              fontSize: "0.75rem",
-              cursor: "pointer",
-              opacity: 0.7,
-              lineHeight: 1,
-            }}
-          >
-            ✕
-          </button>
-          <p style={{ fontSize: "0.8125rem", fontWeight: 600, color: "var(--color-bg)", margin: 0 }}>
-            {photo.caption}
-          </p>
-          <p style={{ fontSize: "0.75rem", color: "rgba(250,250,250,0.6)", margin: 0 }}>
-            {photo.location}
-          </p>
-          <p style={{ fontSize: "0.75rem", color: "rgba(250,250,250,0.6)", margin: 0 }}>
-            {photo.date}
-          </p>
-          {photo.story && (
-            <p style={{ fontSize: "0.75rem", color: "rgba(250,250,250,0.8)", marginTop: "0.5rem", lineHeight: 1.5 }}>
-              {photo.story}
-            </p>
+      <dialog
+        ref={dialogRef}
+        aria-label={photo.caption}
+        // A click on the dimmed backdrop lands on the dialog itself, so it closes the pop-over.
+        onClick={(e) => e.target === e.currentTarget && dialogRef.current?.close()}
+        className="m-auto p-0 bg-transparent max-w-[92vw] backdrop:bg-black/85"
+      >
+        <figure className="flex flex-col items-center gap-3">
+          {photo.src && (
+            <img src={photo.src} alt={photo.caption} className="max-w-[92vw] max-h-[80vh] object-contain rounded-md" />
           )}
-        </div>
-      </div>
-    </div>
+          <figcaption className="text-center text-sm" style={{ color: "#e8e8e8" }}>
+            <span className="font-semibold">{photo.caption}</span>
+            {details && <span style={{ color: "#a0a0a0" }}> · {details}</span>}
+            {photo.story && <p className="mt-1 max-w-prose" style={{ color: "#c8c8c8" }}>{photo.story}</p>}
+          </figcaption>
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.close()}
+            className="text-sm underline underline-offset-4 hover:opacity-70"
+            style={{ color: "#e8e8e8" }}
+          >
+            Close
+          </button>
+        </figure>
+      </dialog>
+    </>
   );
 }
