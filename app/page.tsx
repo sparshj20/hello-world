@@ -9,7 +9,7 @@ const beliefs = [
   {
     belief: "It's important to do things fast",
     reasons: [
-      "You learn more per unit time, because you meet real use cases and feedback sooner",
+      "You learn more per unit time, because you understand real use cases and feedback sooner",
       "Going fast makes you prioritise and focus on what really matters",
     ],
   },
