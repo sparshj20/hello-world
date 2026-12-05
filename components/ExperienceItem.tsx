@@ -9,8 +9,8 @@ interface ExperienceItemProps {
 
 export default function ExperienceItem({ years, role, company, description }: ExperienceItemProps) {
   return (
-    <div className="flex gap-8 py-3">
-      <span className="text-sm w-24 shrink-0 pt-0.5" style={{ color: "var(--color-muted)" }}>
+    <div className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-8">
+      <span className="text-sm shrink-0 sm:w-24 sm:pt-0.5" style={{ color: "var(--color-muted)" }}>
         {years}
       </span>
       <div>
