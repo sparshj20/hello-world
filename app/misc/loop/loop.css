@@ -10,7 +10,7 @@
 .lp p{margin:0;max-width:62ch}
 .lp a{color:inherit}
 .lp .band{padding-block:clamp(48px,7vw,88px)}
-.lp .top{padding-top:8px;padding-bottom:0}
+.lp .top{padding-top:8px}
 /* Soft bands paint edge to edge, like the artifact's full-width stripes */
 .lp .soft{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
 .lp .lead{font-size:15.4px;line-height:1.75;color:var(--mute);margin-top:12px}
