@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ExperienceItem from "@/components/ExperienceItem";
 
 const beliefs = [
@@ -30,16 +31,38 @@ const beliefs = [
 export default function HomePage() {
   return (
     <div className="max-w-2xl">
-      <section className="mb-12">
-        <p className="leading-relaxed">
-          Senior Product Manager at{" "}
+      <section className="mb-12 space-y-4 leading-relaxed">
+        <p>
+          I&apos;m a product enthusiast and a builder. With hands-on experience across
+          quick-commerce and fintech, I thrive at the intersection of strategy, people,
+          and execution, bringing clarity to define what to build and the grit to see
+          it through.
+        </p>
+        <p>
+          Most recently, I was a Senior Product Manager at{" "}
           <a href="https://blinkit.com" target="_blank" rel="noopener noreferrer" className="text-link">
             Blinkit
           </a>
-          , working on supply chain: first mile, brand experience, and payments.
-          With hands-on experience across quick-commerce and fintech, I thrive at the
-          intersection of strategy, people, and execution, bringing clarity to define
-          what to build and the grit to see it through.
+          , working on supply chain: first mile, brand experience, and payments. Now I
+          advise{" "}
+          <a href="https://ouru.ai" target="_blank" rel="noopener noreferrer" className="text-link">
+            Ouru AI
+          </a>
+          , a <strong>voice-first family AI assistant</strong>, and build AI tools for
+          problems I run into, like{" "}
+          <Link href="/misc/loop" className="text-link">
+            Loop
+          </Link>
+          . I believe the next big shift is software that acts for people, and
+          that&apos;s where I want to build next: agentic commerce, payments, and
+          assistants.
+        </p>
+        <p>
+          Outside work, I travel, take{" "}
+          <Link href="/misc" className="text-link">
+            photos
+          </Link>
+          , and follow the Premier League.
         </p>
       </section>
 
@@ -47,29 +70,31 @@ export default function HomePage() {
         <h2 className="text-lg font-semibold mb-2">Experience</h2>
         <div>
           <ExperienceItem
-            years="2024 – now"
+            years="2026 – now"
+            role="Product Advisor"
+            company="Ouru AI"
+            description="Helping build a voice-first AI assistant for families."
+          />
+
+          <ExperienceItem
+            years="2024 – 2026"
             role="Senior Product Manager"
             company="Blinkit"
-            description="Building supply chain products: first mile operations, brand experience, and merchant payments."
+            description="Built products for the suppliers who stock Blinkit's warehouses. Launched an AI system that reads 22,500 invoices a day, and got suppliers paid on time far more often."
           />
 
           <ExperienceItem
             years="2021 – 2024"
             role="Senior Product Manager"
             company="PayU"
-            description={
-              <>
-                Growth and core payments: $2Bn GTV across affordability & EMI,
-                loyalty & offers, and frictionless card payments.
-              </>
-            }
+            description="Led a team of 2 PMs and 8 engineers that grew PayU's EMI and affordability business from $1.5B to $2.1B a year. Won the PayU LEAP Award in 2024."
           />
 
           <ExperienceItem
             years="2020 – 2021"
             role="Associate Product Manager"
             company="Cashfree Payments"
-            description="Payments infrastructure: payouts at 99.5% success rate, India's first RBI-cohort cross-border MVP, and Banking as a Service launch."
+            description="Scaled Cashfree's payouts product to about 1 million transactions a day. Joined as a Product Analyst and was promoted to Associate Product Manager in 8 months."
           />
 
           <ExperienceItem
